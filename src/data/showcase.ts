@@ -5,6 +5,7 @@ export interface WallpaperPreset {
   nameVi: string
   nameEn: string
   swatch: string
+  image: string
   backdropClass: string
 }
 
@@ -14,13 +15,23 @@ export const WALLPAPER_PRESETS: WallpaperPreset[] = [
     nameVi: 'Biển Đêm',
     nameEn: 'Sapphire Tide',
     swatch: 'linear-gradient(135deg, #0ea5e9 0%, #1d4ed8 55%, #06142e 100%)',
+    image: '/wallpapers/sapphire.jpg',
     backdropClass: 'wp-sapphire',
+  },
+  {
+    id: 'aurora',
+    nameVi: 'Cực Quang',
+    nameEn: 'Glacial Aurora',
+    swatch: 'linear-gradient(135deg, #38bdf8 0%, #34d399 48%, #1e1b4b 100%)',
+    image: '/wallpapers/aurora.jpg',
+    backdropClass: 'wp-aurora',
   },
   {
     id: 'emerald',
     nameVi: 'Rừng Sương',
     nameEn: 'Emerald Mist',
     swatch: 'linear-gradient(135deg, #10b981 0%, #0f766e 55%, #042024 100%)',
+    image: '/wallpapers/emerald.jpg',
     backdropClass: 'wp-emerald',
   },
   {
@@ -28,14 +39,8 @@ export const WALLPAPER_PRESETS: WallpaperPreset[] = [
     nameVi: 'Hoàng Hôn',
     nameEn: 'Tokyo Dusk',
     swatch: 'linear-gradient(135deg, #fb7185 0%, #7c3aed 52%, #111827 100%)',
+    image: '/wallpapers/dusk.jpg',
     backdropClass: 'wp-dusk',
-  },
-  {
-    id: 'aurora',
-    nameVi: 'Cực Quang',
-    nameEn: 'Glacial Aurora',
-    swatch: 'linear-gradient(135deg, #38bdf8 0%, #34d399 48%, #1e1b4b 100%)',
-    backdropClass: 'wp-aurora',
   },
 ]
 

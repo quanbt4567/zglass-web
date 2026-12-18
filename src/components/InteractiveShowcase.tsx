@@ -4,6 +4,7 @@ import {
   CheckCheck,
   Cloud,
   Copy,
+  Download,
   Image as ImageIcon,
   MessageSquare,
   Mic,
@@ -32,15 +33,21 @@ import {
 interface InteractiveShowcaseProps {
   lang: 'vi' | 'en'
   version: string
+  wallpaper: WallpaperId
+  onWallpaperChange: (id: WallpaperId) => void
 }
 
 type RailTab = 'chat' | 'diary'
 
 const WAVE_BARS = [24, 52, 74, 38, 90, 62, 48, 86, 94, 56, 40, 78, 66, 88, 44, 70, 54, 34, 62, 42]
 
-export function InteractiveShowcase({ lang, version }: InteractiveShowcaseProps) {
-  const [wallpaper, setWallpaper] = useState<WallpaperId>('sapphire')
-  const [dimLevel, setDimLevel] = useState<number>(42)
+export function InteractiveShowcase({
+  lang,
+  version,
+  wallpaper,
+  onWallpaperChange,
+}: InteractiveShowcaseProps) {
+  const [dimLevel, setDimLevel] = useState<number>(36)
   const [railTab, setRailTab] = useState<RailTab>('chat')
   const [activeThreadId, setActiveThreadId] = useState<string>('studio')
   const [threadFilter, setThreadFilter] = useState<'priority' | 'other'>('priority')
@@ -113,12 +120,14 @@ export function InteractiveShowcase({ lang, version }: InteractiveShowcaseProps)
                 key={preset.id}
                 type="button"
                 className={`swatch-btn ${wallpaper === preset.id ? 'is-active' : ''}`}
-                onClick={() => setWallpaper(preset.id)}
+                onClick={() => onWallpaperChange(preset.id)}
               >
-                <span
-                  className="swatch-dot"
-                  style={{ background: preset.swatch }}
-                  aria-hidden="true"
+                <img
+                  className="swatch-thumb"
+                  src={preset.image}
+                  alt=""
+                  width={22}
+                  height={14}
                 />
                 <span>{lang === 'vi' ? preset.nameVi : preset.nameEn}</span>
               </button>
@@ -126,26 +135,48 @@ export function InteractiveShowcase({ lang, version }: InteractiveShowcaseProps)
           </div>
         </div>
 
-        <label className="dim-control">
-          <span>
-            {lang === 'vi' ? 'Độ dịu nền' : 'Backdrop scrim'}{' '}
-            <strong className="mono">{dimLevel}%</strong>
-          </span>
-          <input
-            type="range"
-            min={15}
-            max={70}
-            step={5}
-            value={dimLevel}
-            onChange={(e) => setDimLevel(Number(e.target.value))}
-          />
-        </label>
+        <div className="control-right">
+          <label className="dim-control">
+            <span>
+              {lang === 'vi' ? 'Độ dịu nền' : 'Backdrop scrim'}{' '}
+              <strong className="mono">{dimLevel}%</strong>
+            </span>
+            <input
+              type="range"
+              min={15}
+              max={70}
+              step={5}
+              value={dimLevel}
+              onChange={(e) => setDimLevel(Number(e.target.value))}
+            />
+          </label>
+          <a
+            href={activePreset.image}
+            download={`zglass-wallpaper-${activePreset.id}.jpg`}
+            className="wp-dl-btn"
+            title={lang === 'vi' ? 'Tải hình nền HD này' : 'Download this HD wallpaper'}
+          >
+            <Download size={13} />
+            <span>{lang === 'vi' ? 'Tải ảnh nền' : 'Save wallpaper'}</span>
+          </a>
+        </div>
       </div>
 
       <div className={`window-stage ${activePreset.backdropClass}`}>
+        <img
+          src={activePreset.image}
+          alt=""
+          className="window-stage-photo"
+          aria-hidden="true"
+        />
         <div
           className="window-backdrop-scrim"
-          style={{ backgroundColor: `rgba(6, 10, 20, ${dimLevel / 100})` }}
+          style={{
+            background: `radial-gradient(ellipse at 50% 48%, rgba(5, 9, 20, ${Math.min(
+              0.85,
+              dimLevel / 100 + 0.14,
+            )}) 0%, rgba(5, 9, 20, ${dimLevel / 100}) 100%)`,
+          }}
           aria-hidden="true"
         />
 

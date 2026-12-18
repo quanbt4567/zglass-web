@@ -20,6 +20,7 @@ import {
   Zap,
 } from 'lucide-react'
 import { InteractiveShowcase } from './components/InteractiveShowcase'
+import { WALLPAPER_PRESETS, type WallpaperId } from './data/showcase'
 import {
   detectPlatform,
   FALLBACK_RELEASE,
@@ -36,10 +37,13 @@ type Lang = 'vi' | 'en'
 
 export default function App() {
   const [lang, setLang] = useState<Lang>('vi')
+  const [wallpaper, setWallpaper] = useState<WallpaperId>('sapphire')
   const [release, setRelease] = useState<ReleaseInfo>(FALLBACK_RELEASE)
   const [selectedPlatform, setSelectedPlatform] = useState<PlatformKey>(() =>
     detectPlatform(),
   )
+  const activeWallpaper =
+    WALLPAPER_PRESETS.find((w) => w.id === wallpaper) ?? WALLPAPER_PRESETS[0]
 
   useEffect(() => {
     const controller = new AbortController()
@@ -109,6 +113,12 @@ export default function App() {
       </svg>
 
       <div className="ambient-field" aria-hidden="true">
+        <img
+          src={activeWallpaper.image}
+          alt=""
+          className="ambient-wallpaper-photo"
+        />
+        <div className="ambient-readability-scrim" />
         <div className="orb orb-1" />
         <div className="orb orb-2" />
         <div className="orb orb-3" />
@@ -210,7 +220,69 @@ export default function App() {
             </div>
           </div>
 
-          <InteractiveShowcase lang={lang} version={release.tag_name} />
+          <InteractiveShowcase
+            lang={lang}
+            version={release.tag_name}
+            wallpaper={wallpaper}
+            onWallpaperChange={setWallpaper}
+          />
+        </section>
+
+        <section className="wallpaper-strip container" aria-label="Built-in Liquid Glass wallpapers">
+          <div className="wallpaper-strip-head">
+            <div>
+              <h2>
+                {isVi
+                  ? 'Bộ hình nền Liquid Glass thiết kế riêng, không che chữ.'
+                  : 'Curated Liquid Glass wallpapers built for legibility.'}
+              </h2>
+              <p>
+                {isVi
+                  ? 'Dải kính khúc xạ uốn nhẹ ở các cạnh và vùng giữa tối dịu để tin nhắn trắng luôn sắc nét. Tích hợp sẵn ngay trong ZGlass hoặc bấm vào từng ảnh để xem thử và tải về.'
+                  : 'Sculpted glass waves frame the edges while keeping the center calm and dark so messages stay sharp. Bundled right inside ZGlass or preview and download any wallpaper below.'}
+              </p>
+            </div>
+          </div>
+          <div className="wallpaper-gallery">
+            {WALLPAPER_PRESETS.map((wp) => {
+              const active = wp.id === wallpaper
+              return (
+                <div
+                  key={wp.id}
+                  className={`wp-card glass-card ${active ? 'is-active' : ''}`}
+                >
+                  <button
+                    type="button"
+                    className="wp-card-preview"
+                    onClick={() => setWallpaper(wp.id)}
+                    aria-label={isVi ? `Xem thử ${wp.nameVi}` : `Preview ${wp.nameEn}`}
+                  >
+                    <img src={wp.image} alt={isVi ? wp.nameVi : wp.nameEn} loading="lazy" />
+                    <span className="wp-card-pill">
+                      {active
+                        ? isVi
+                          ? 'Đang xem thử'
+                          : 'Active'
+                        : isVi
+                          ? 'Áp dụng thử'
+                          : 'Preview'}
+                    </span>
+                  </button>
+                  <div className="wp-card-foot">
+                    <strong>{isVi ? wp.nameVi : wp.nameEn}</strong>
+                    <a
+                      href={wp.image}
+                      download={`zglass-wallpaper-${wp.id}.jpg`}
+                      className="wp-card-dl"
+                    >
+                      <Download size={13} />
+                      <span>HD</span>
+                    </a>
+                  </div>
+                </div>
+              )
+            })}
+          </div>
         </section>
 
         <section className="features-section container" id="features">

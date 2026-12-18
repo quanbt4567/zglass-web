@@ -79,11 +79,26 @@ input {
   z-index: -1;
   overflow: hidden;
   pointer-events: none;
+  background: #050914;
+}
+
+.ambient-wallpaper-photo {
+  position: absolute;
+  inset: -4%;
+  width: 108%;
+  height: 108%;
+  object-fit: cover;
+  opacity: 0.42;
+  filter: saturate(118%);
+  transition: opacity 0.45s ease;
+}
+
+.ambient-readability-scrim {
+  position: absolute;
+  inset: 0;
   background:
-    radial-gradient(1200px 680px at 14% -8%, rgba(10, 132, 255, 0.26), transparent 62%),
-    radial-gradient(960px 620px at 86% 12%, rgba(56, 189, 248, 0.18), transparent 58%),
-    radial-gradient(900px 680px at 50% 96%, rgba(30, 64, 175, 0.22), transparent 64%),
-    linear-gradient(180deg, #050914 0%, #071022 50%, #050914 100%);
+    radial-gradient(ellipse 72% 58% at 50% 24%, rgba(5, 9, 20, 0.78) 0%, rgba(5, 9, 20, 0.48) 65%, rgba(5, 9, 20, 0.72) 100%),
+    linear-gradient(180deg, rgba(5, 9, 20, 0.42) 0%, rgba(5, 9, 20, 0.72) 55%, rgba(5, 9, 20, 0.92) 100%);
 }
 
 .orb {
@@ -453,11 +468,38 @@ input {
   color: var(--ink-primary);
 }
 
-.swatch-dot {
-  width: 13px;
-  height: 13px;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.45);
+.swatch-thumb {
+  width: 22px;
+  height: 14px;
+  border-radius: 4px;
+  object-fit: cover;
+  border: 1px solid rgba(255, 255, 255, 0.38);
+}
+
+.control-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.wp-dl-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(186, 230, 253, 0.25);
+  background: rgba(255, 255, 255, 0.06);
+  font-size: 12px;
+  font-weight: 600;
+  color: #bae6fd;
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+.wp-dl-btn:hover {
+  background: rgba(56, 189, 248, 0.18);
+  border-color: rgba(56, 189, 248, 0.5);
 }
 
 .dim-control {
@@ -482,6 +524,16 @@ input {
   border: 1px solid rgba(186, 220, 255, 0.24);
   box-shadow: 0 34px 90px rgba(2, 6, 18, 0.72);
   transition: background 0.5s ease;
+}
+
+.window-stage-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  transform: scale(1.02);
 }
 
 /* Rich optical wallpapers behind the translucent ZGlass window */
@@ -1265,6 +1317,114 @@ input {
   max-width: 720px;
 }
 
+/* Curated Liquid Glass wallpaper gallery */
+.wallpaper-strip {
+  padding: 56px 0 12px;
+}
+
+.wallpaper-strip-head {
+  max-width: 680px;
+  margin-bottom: 24px;
+}
+
+.wallpaper-strip-head h2 {
+  margin: 0 0 10px;
+  font-size: clamp(1.5rem, 2.8vw, 2.1rem);
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+}
+
+.wallpaper-strip-head p {
+  margin: 0;
+  font-size: 15px;
+  color: var(--ink-secondary);
+}
+
+.wallpaper-gallery {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.wp-card {
+  padding: 10px;
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.wp-card.is-active {
+  border-color: rgba(56, 189, 248, 0.62);
+  box-shadow:
+    0 18px 44px rgba(10, 132, 255, 0.24),
+    inset 0 1px 0 rgba(186, 230, 253, 0.36);
+}
+
+.wp-card-preview {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 0;
+  background: #060b18;
+  cursor: pointer;
+}
+
+.wp-card-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.wp-card-preview:hover img {
+  transform: scale(1.04);
+}
+
+.wp-card-pill {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(5, 9, 20, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  font-size: 11px;
+  font-weight: 600;
+  color: #e0f2fe;
+  backdrop-filter: blur(8px);
+}
+
+.wp-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4px 2px;
+  font-size: 13.5px;
+}
+
+.wp-card-dl {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #bae6fd;
+}
+
+.wp-card-dl:hover {
+  background: rgba(56, 189, 248, 0.22);
+}
+
 /* Features Bento */
 .features-section {
   padding: 88px 0 36px;
@@ -1665,7 +1825,8 @@ input {
   .thread-pane {
     display: none;
   }
-  .bento-layout {
+  .bento-layout,
+  .wallpaper-gallery {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .platform-cards,
