@@ -191,8 +191,8 @@ export default function App() {
 
             <p className="hero-lead">
               {isVi
-                ? 'Tạm biệt ứng dụng Electron ngốn hơn 1 GB RAM. ZGlass chạy mã máy gốc chỉ khoảng 45 MB RAM, mang lại bề mặt kính mờ 60fps, hình nền cho mọi đoạn chat, trợ lý AI tích hợp sẵn và đồng bộ hai chiều với điện thoại.'
-                : 'Leave 1 GB+ Electron bloat behind. ZGlass runs natively in Rust at ~45 MB RAM with 60fps Liquid Glass translucency, global chat wallpapers, built-in AI assistance, and instant two-way phone sync.'}
+                ? 'Tạm biệt ứng dụng Electron ngốn hơn 1 GB RAM. ZGlass chạy mã máy gốc chỉ khoảng 65–140 MB RAM khi dùng thường, mang lại bề mặt kính mờ 60fps, hình nền cho mọi đoạn chat, trợ lý AI toàn cục và đồng bộ hai chiều với điện thoại.'
+                : 'Leave 1 GB+ Electron bloat behind. ZGlass runs natively in Rust at ~65–140 MB typical RAM with 60fps Liquid Glass translucency, global chat wallpapers, a full-workspace AI hub, and instant two-way phone sync.'}
             </p>
 
             <div className="hero-cta-row">
@@ -433,7 +433,7 @@ export default function App() {
                 </p>
               </div>
               <div className="stat-callout">
-                <span className="stat-big mono">~20×</span>
+                <span className="stat-big mono">~10–15×</span>
                 <span className="stat-label">
                   {isVi ? 'Ít tốn RAM hơn Electron' : 'Lower RAM than Electron'}
                 </span>
@@ -444,15 +444,15 @@ export default function App() {
               <div className="meter-card">
                 <div className="meter-title">
                   <Cpu size={16} />
-                  <span>{isVi ? 'Bộ nhớ RAM khi mở nhiều nhóm' : 'Active RAM footprint'}</span>
+                  <span>{isVi ? 'Bộ nhớ RAM khi chờ / chat thường' : 'Typical idle & chat RAM'}</span>
                 </div>
                 <div className="bar-item">
                   <div className="bar-label">
                     <strong>ZGlass (Rust)</strong>
-                    <span className="mono accent-text">~45 MB</span>
+                    <span className="mono accent-text">~65 – 140 MB</span>
                   </div>
                   <div className="bar-track">
-                    <div className="bar-fill zglass" style={{ width: '7%' }} />
+                    <div className="bar-fill zglass" style={{ width: '11%' }} />
                   </div>
                 </div>
                 <div className="bar-item">
@@ -491,6 +491,11 @@ export default function App() {
                 </div>
               </div>
             </div>
+            <p className="showcase-note">
+              {isVi
+                ? 'Điều kiện đo tham khảo trên Windows 11 x64 (1 tài khoản, ~50–200 hội thoại, Liquid Glass bật, không bật gọi video/FFmpeg). RAM có thể tăng tạm thời theo cache ảnh/video khi mở nhiều media.'
+                : 'Reference measurement on Windows 11 x64 (single account, ~50–200 threads, Liquid Glass enabled, no active video call/FFmpeg). RAM scales temporarily with cached HD images/videos.'}
+            </p>
           </div>
         </section>
 
