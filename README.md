@@ -1,5 +1,7 @@
 # ZGlass Web — Official Landing Page
 
+**Live Website:** https://zglass-web.vercel.app/
+
 Trang web giới thiệu chính thức của **ZGlass** — ứng dụng Zalo PC siêu nhẹ viết bằng Rust với giao diện kính mờ Liquid Glass, hình nền cho tất cả đoạn chat và Trợ lý AI tích hợp.
 
 ## Tính năng trên web
