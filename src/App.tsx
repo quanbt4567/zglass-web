@@ -210,7 +210,7 @@ export default function App() {
             </div>
           </div>
 
-          <InteractiveShowcase lang={lang} />
+          <InteractiveShowcase lang={lang} version={release.tag_name} />
         </section>
 
         <section className="features-section container" id="features">

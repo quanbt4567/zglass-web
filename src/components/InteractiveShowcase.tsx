@@ -31,13 +31,14 @@ import {
 
 interface InteractiveShowcaseProps {
   lang: 'vi' | 'en'
+  version: string
 }
 
 type RailTab = 'chat' | 'diary'
 
 const WAVE_BARS = [24, 52, 74, 38, 90, 62, 48, 86, 94, 56, 40, 78, 66, 88, 44, 70, 54, 34, 62, 42]
 
-export function InteractiveShowcase({ lang }: InteractiveShowcaseProps) {
+export function InteractiveShowcase({ lang, version }: InteractiveShowcaseProps) {
   const [wallpaper, setWallpaper] = useState<WallpaperId>('sapphire')
   const [dimLevel, setDimLevel] = useState<number>(42)
   const [railTab, setRailTab] = useState<RailTab>('chat')
@@ -155,7 +156,7 @@ export function InteractiveShowcase({ lang }: InteractiveShowcaseProps) {
                 Z
               </span>
               <span className="window-title">ZGlass</span>
-              <span className="window-ver mono">v0.3.6</span>
+              <span className="window-ver mono">{version}</span>
               <span className="window-ram mono" title="Native Rust memory footprint">
                 44 MB RAM
               </span>
